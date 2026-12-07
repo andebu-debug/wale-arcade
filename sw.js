@@ -1,7 +1,7 @@
 // Wåle Arcade – lagrer portalen på telefonen så den virker uten nett.
 // Bytt tallet under når du vil tvinge fram en ny versjon.
-const VERSJON = "wale-arcade-v6";
-const FILER = ["./", "./index.html", "./manifest.json", "./ikon-192.png", "./ikon-512.png", "./skrumania-ikon.png"];
+const VERSJON = "wale-arcade-v7";
+const FILER = ["./", "./index.html", "./manifest.json", "./ikon-192.png", "./ikon-512.png", "./skrumania-ikon.png", "./andebu-manager-ikon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSJON).then(c => c.addAll(FILER)).then(() => self.skipWaiting()));
