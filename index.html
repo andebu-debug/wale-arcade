@@ -92,10 +92,6 @@ const SPILL = [
   { navn: "Soldatstorm", url: "https://soldatstorm.vercel.app",
     type: "Action", tegn: "🪖", farge: ["#ff5a1f", "#1d54d6"],
     tekst: "Samle hæren og knus fienden", ikon: "soldatstorm-ikon.png" },
-
-  { navn: "Super Mac Cup", url: "https://biljard-five.vercel.app",
-    type: "Sport", tegn: "🎱", farge: ["#2fa84f", "#0e4a22"],
-    tekst: "8-ball biljard mot Geoffrey og Brian", ikon: "super-mac-cup-ikon.png" },
 ];
 /* ===================== (ikke endre noe under her) ===================== */
 </script>
@@ -345,6 +341,23 @@ window.addEventListener("load", () => {
   const navn = decodeURIComponent(location.hash.slice(1));
   const s = SPILL.find(x => x.navn === navn);
   if(s && s.url){ history.replaceState(null, "", location.pathname); startSpill(s); }
+});
+
+// Lagring for spillene: iPhone sletter det spill lagrer når de kjører inne i Wåle Arcade.
+// Derfor tar Wåle Arcade vare på topplister og fremgang for spillene (krever wale-lagring.js i spillet).
+window.addEventListener("message", e => {
+  const d = e.data;
+  if(!d || !d.wale || e.source !== $("ramme").contentWindow) return;
+  const kjent = SPILL.some(s => s.url && new URL(s.url).origin === e.origin);
+  if(!kjent) return;
+  const nokkel = "spilldata:" + e.origin;
+  if(d.wale === "hent"){
+    let data = {};
+    try{ data = JSON.parse(localStorage.getItem(nokkel) || "{}"); }catch(x){}
+    e.source.postMessage({ wale: "data", data }, e.origin);
+  } else if(d.wale === "lagre" && d.data && typeof d.data === "object"){
+    try{ localStorage.setItem(nokkel, JSON.stringify(d.data)); }catch(x){}
+  }
 });
 
 function oppdaterNett(){ $("nett").hidden = navigator.onLine; }
